@@ -155,9 +155,8 @@
   .btn-primary{background:var(--ink); color:var(--cream)}
   .btn-primary:hover{box-shadow:0 10px 24px rgba(30,42,68,.22)}
   .btn-ghost{background:var(--paper); color:var(--ink); border-color:var(--line)}
-  .hero-art{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-  .hero-art img{width:100%; height:100%; object-fit:cover; border-radius:14px; border:1px solid var(--line); background:#fff; display:block}
-  .hero-art .tall{grid-row:span 2}
+  .hero-art{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-content:center}
+  .hero-art img{width:100%; aspect-ratio:1/1; height:auto; object-fit:cover; border-radius:14px; border:1px solid var(--line); background:#fff; display:block}
 
   section{padding:52px 0}
   .section-head{display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:26px; flex-wrap:wrap}
@@ -199,7 +198,6 @@
   @media (max-width:860px){
     .hero{grid-template-columns:1fr; padding-top:40px}
     .hero-art{grid-template-columns:repeat(4,1fr)}
-    .hero-art .tall{grid-row:auto}
     .freebie{grid-template-columns:1fr; padding:28px}
     .nav nav{display:none}
   }
@@ -232,7 +230,8 @@
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <img class="tall" src="assets/planner-goodnotes.jpg" alt="" width="640" height="640" loading="eager">
+        <img src="assets/planner-goodnotes.jpg" alt="" width="640" height="640" loading="eager">
+        <img src="assets/planner-adhd.jpg" alt="" width="640" height="640" loading="lazy">
         <img src="assets/bundle-24png.jpg" alt="" width="640" height="640" loading="lazy">
         <img src="assets/notion-freelancer.jpg" alt="" width="640" height="640" loading="lazy">
       </div>
