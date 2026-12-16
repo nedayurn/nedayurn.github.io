@@ -1,0 +1,100 @@
+/* Cozy Digital Art Studio — free invoice generator tool styles
+   Shared by /free-invoice-generator/ and /free-invoice-generator/freelancer-invoice-template/
+   No dependencies, no build step. */
+
+.tool{
+  background:#fff; border:1px solid #E2DED4; border-radius:18px; padding:22px 22px 18px; margin:22px 0;
+  box-shadow:0 18px 40px rgba(30,42,68,.06);
+}
+.tool-head{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:16px}
+.tool-head p{margin:0; font-size:13.5px; color:#5C6B62}
+.tool-head .badge{font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#2E6B4F; background:#E7EFE9; padding:5px 10px; border-radius:999px}
+
+.tool-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media (max-width:760px){ .tool-grid{grid-template-columns:1fr} }
+
+.fieldset{border:1px solid #E2DED4; border-radius:14px; padding:14px 16px 16px; margin:0}
+.fieldset legend{padding:0 8px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#2E6B4F}
+.field{display:flex; flex-direction:column; gap:5px; margin:9px 0}
+.field label{font-size:12.5px; font-weight:700; color:#1E2A44}
+.field input, .field select, .field textarea{
+  font:inherit; font-size:14px; color:#1E2A44; background:#FBFAF6;
+  border:1px solid #DCD7CB; border-radius:9px; padding:9px 11px; width:100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus{outline:2px solid rgba(46,107,79,.35); outline-offset:1px; background:#fff}
+.field textarea{resize:vertical; min-height:64px}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.field-row.three{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:520px){ .field-row, .field-row.three{grid-template-columns:1fr} }
+.hint{font-size:12px; color:#5C6B62; margin:2px 0 0}
+
+.logo-drop{display:flex; align-items:center; gap:12px; margin:9px 0 2px}
+.logo-drop img{max-height:46px; max-width:120px; object-fit:contain; border:1px dashed #DCD7CB; border-radius:8px; padding:4px; background:#FBFAF6}
+.logo-drop .file{font-size:12.5px}
+
+table.items{width:100%; border-collapse:collapse; margin:8px 0 4px; min-width:0}
+table.items th{font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:#5C6B62; text-align:left; padding:6px 6px 8px; font-weight:700; background:none; border:0}
+table.items td{padding:4px 6px; border:0; vertical-align:top}
+table.items input{width:100%}
+table.items td.num{width:78px}
+table.items td.amt{width:84px; text-align:right; font-weight:700; color:#1E2A44; font-size:13.5px; padding-top:12px; white-space:nowrap}
+.row-del{background:none; border:1px solid #E2DED4; color:#8A5A5A; border-radius:8px; width:30px; height:32px; cursor:pointer; font-size:15px; line-height:1}
+.row-del:hover{background:#FBF1F0}
+
+.total-box{margin-top:14px; border-top:1px solid #E2DED4; padding-top:12px}
+.total-line{display:flex; justify-content:space-between; font-size:14px; padding:3px 0}
+.total-line.grand{font-size:18px; font-weight:800; color:#1E2A44; border-top:1px solid #E2DED4; margin-top:6px; padding-top:9px}
+
+.btn-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.tbtn{font:inherit; font-weight:700; font-size:14.5px; padding:11px 18px; border-radius:999px; border:1.5px solid transparent; cursor:pointer}
+.tbtn-primary{background:#1E2A44; color:#F7F5F0}
+.tbtn-primary:hover{box-shadow:0 8px 20px rgba(30,42,68,.22)}
+.tbtn-ghost{background:#fff; color:#1E2A44; border-color:#E2DED4}
+.tbtn-ghost:hover{align-items:center; background:#FBFAF6}
+.tbtn-link{background:none; border:0; color:#2E6B4F; text-decoration:underline; padding:11px 4px}
+
+.preview-label{font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#5C6B62; margin:26px 0 8px}
+
+/* ---------- the printable invoice ---------- */
+#invoice-sheet{
+  background:#fff; color:#1E2A44; border:1px solid #E2DED4; border-radius:12px;
+  padding:30px 32px; font-size:13.5px; line-height:1.55; max-width:100%;
+}
+#invoice-sheet .sheet-top{display:flex; justify-content:space-between; gap:24px; align-items:flex-start; flex-wrap:wrap}
+#invoice-sheet .who{max-width:56%}
+#invoice-sheet .who .biz-name{font-size:19px; font-weight:800; margin:0 0 4px; color:#1E2A44; line-height:1.25}
+#invoice-sheet .who p{margin:0; white-space:pre-line; color:#41505F; font-size:12.5px}
+#invoice-sheet .sheet-logo{max-height:64px; max-width:170px; object-fit:contain; margin-bottom:10px}
+#invoice-sheet .doc-title{text-align:right}
+#invoice-sheet .doc-title h3{margin:0; font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:#1E2A44; border:0; padding:0}
+#invoice-sheet .doc-title .no{font-weight:700; font-size:13.5px; color:#41505F; margin-top:2px}
+#invoice-sheet .meta{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin:22px 0 18px;
+  border-top:1px solid #EFEBE2; border-bottom:1px solid #EFEBE2; padding:14px 0}
+#invoice-sheet .meta div span{display:block; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#5C6B62; font-weight:700; margin-bottom:2px}
+#invoice-sheet .meta div strong{font-size:13px; color:#1E2A44; font-weight:700}
+#invoice-sheet .billto{margin:0 0 18px}
+#invoice-sheet .billto span{display:block; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#5C6B62; font-weight:700; margin-bottom:3px}
+#invoice-sheet .billto .name{font-weight:800; font-size:14px; color:#1E2A44}
+#invoice-sheet .billto p{margin:0; white-space:pre-line; font-size:12.5px; color:#41505F}
+#invoice-sheet table.lines{width:100%; border-collapse:collapse; font-size:12.5px; min-width:0}
+#invoice-sheet table.lines th{background:#F4F1EA; color:#1E2A44; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; padding:8px 9px; text-align:left; border:0}
+#invoice-sheet table.lines td{padding:8px 9px; border-bottom:1px solid #EFEBE2; vertical-align:top}
+#invoice-sheet table.lines td.r, #invoice-sheet table.lines th.r{text-align:right; white-space:nowrap}
+#invoice-sheet .sums{margin-left:auto; width:min(320px,100%); margin-top:14px}
+#invoice-sheet .sums .row{display:flex; justify-content:space-between; padding:4px 0; font-size:13px}
+#invoice-sheet .sums .row.due{border-top:1.5px solid #1E2A44; margin-top:6px; padding-top:8px; font-size:16px; font-weight:800; color:#1E2A44}
+#invoice-sheet .paynote{margin-top:22px; border-top:1px solid #EFEBE2; padding-top:14px; font-size:12px; color:#41505F}
+#invoice-sheet .paynote h4{margin:0 0 4px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#5C6B62}
+#invoice-sheet .paynote p{margin:0 0 10px; white-space:pre-line}
+#invoice-sheet .foot{font-size:11px; color:#8A938C; margin-top:18px; text-align:center}
+
+/* ---------- print ---------- */
+@media print{
+  @page{ size:A4; margin:12mm 12mm 10mm; }
+  html, body{background:#fff !important}
+  body *{visibility:hidden !important}
+  #invoice-sheet, #invoice-sheet *{visibility:visible !important}
+  #invoice-sheet{position:absolute; left:0; top:0; width:100%; max-width:none; border:0; border-radius:0; padding:0; box-shadow:none}
+  .no-print, header.site, .sale, footer, nav, .tool, .site-foot{display:none !important}
+  #invoice-sheet .foot{color:#9AA39C}
+}
