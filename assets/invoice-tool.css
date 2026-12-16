@@ -92,9 +92,8 @@ table.items td.amt{width:84px; text-align:right; font-weight:700; color:#1E2A44;
 @media print{
   @page{ size:A4; margin:12mm 12mm 10mm; }
   html, body{background:#fff !important}
-  body *{visibility:hidden !important}
-  #invoice-sheet, #invoice-sheet *{visibility:visible !important}
-  #invoice-sheet{position:absolute; left:0; top:0; width:100%; max-width:none; border:0; border-radius:0; padding:0; box-shadow:none}
-  .no-print, header.site, .sale, footer, nav, .tool, .site-foot{display:none !important}
+  .sale, header.site, footer, nav, .crumbs, .hero, section, .tool, .no-print, .site-foot{display:none !important}
+  .wrap{padding:0 !important; max-width:none !important}
+  #invoice-sheet{border:0; border-radius:0; padding:0; box-shadow:none; max-width:none; font-size:12.5px}
   #invoice-sheet .foot{color:#9AA39C}
 }
