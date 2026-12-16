@@ -84,7 +84,7 @@
       pageSize: 'a4',
       todoLines: 8,
       focusLines: 3,
-      habits: ['Water', 'Walk 30 min', 'Read 10 pages', 'Duolingo', 'No screens after 11pm'],
+      habits: ['Water', 'Walk 30 min', 'Study 1 hour', 'Read 10 pages', 'Sleep before 11pm'],
       habitsOn: true,
       notesOn: true,
       focusOn: true
@@ -123,7 +123,10 @@
       return '<tr><td class="h">' + esc(h) + '</td>' + cells + '</tr>';
     }).join('');
     var habits = (s.habitsOn && habitRows)
-      ? '<div class="p-habits"><h4>Habit tracker</h4><table><thead><tr><th></th>' + habitCols +
+      ? '<div class="p-habits"><h4>Habit tracker</h4><table><colgroup><col style="width:34%">' +
+        '<col style="width:9.4%"><col style="width:9.4%"><col style="width:9.4%"><col style="width:9.4%">' +
+        '<col style="width:9.4%"><col style="width:9.4%"><col style="width:9.4%"></colgroup>' +
+        '<thead><tr><th></th>' + habitCols +
         '</tr></thead><tbody>' + habitRows + '</tbody></table></div>'
       : '';
 
