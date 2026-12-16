@@ -178,8 +178,8 @@
   ];
 
   var SAMPLE = {
-    itemPrice: 32, discountPct: 15, shipCharged: 4.5, shipCost: 4.5,
-    materials: 6.2, packaging: 1.4, laborHours: 0.75, laborRate: 18,
+    itemPrice: 38, discountPct: 15, shipCharged: 4.5, shipCost: 4.5,
+    materials: 6.2, packaging: 1.4, laborHours: 0.5, laborRate: 15,
     targetMarginPct: 50,
     transactionPct: 6.5, paymentPct: 3, paymentFixed: 0.25, listingFee: 0.2, offsitePct: 0
   };

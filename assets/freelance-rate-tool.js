@@ -200,7 +200,7 @@
         rates.innerHTML = '<p class="hint">Fill in the fields to see your rates.</p>';
       } else {
         var rows = [
-          ['Hour per hour', money(r.hourlyRate)],
+          ['One billable hour', money(r.hourlyRate)],
           ['Half day (' + (r.hoursPerDay / 2).toFixed(1) + ' h)', money(r.hourlyRateExact * r.hoursPerDay / 2)],
           ['Day (' + r.hoursPerDay + ' h)', money(r.dailyRate)],
           ['Week (' + data.weeklyHours + ' h)', money(r.weeklyRate)],
