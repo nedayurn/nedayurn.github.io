@@ -1,0 +1,92 @@
+/* Cozy Digital Art Studio — free calculator tool styles
+   Shared by /free-etsy-profit-calculator/, /free-debt-payoff-calculator/
+   and /free-freelance-rate-calculator/. No dependencies, no build step. */
+
+.tool{
+  background:#fff; border:1px solid #E2DED4; border-radius:18px; padding:22px 22px 18px; margin:22px 0;
+  box-shadow:0 18px 40px rgba(30,42,68,.06);
+}
+.tool-head{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:16px}
+.tool-head p{margin:0; font-size:13.5px; color:#5C6B62}
+.tool-head .badge{font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#2E6B4F; background:#E7EFE9; padding:5px 10px; border-radius:999px}
+
+.tool-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start}
+@media (max-width:760px){ .tool-grid{grid-template-columns:1fr} }
+
+.fieldset{border:1px solid #E2DED4; border-radius:14px; padding:14px 16px 16px; margin:0; min-width:0}
+.fieldset legend{padding:0 8px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#2E6B4F}
+.field{display:flex; flex-direction:column; gap:5px; margin:9px 0; min-width:0}
+.field label{font-size:12.5px; font-weight:700; color:#1E2A44}
+.field input, .field select, .field textarea{
+  font:inherit; font-size:14px; color:#1E2A44; background:#FBFAF6;
+  border:1px solid #DCD7CB; border-radius:9px; padding:9px 11px; width:100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus{outline:2px solid rgba(46,107,79,.35); outline-offset:1px; background:#fff}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.field-row.three{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:520px){ .field-row, .field-row.three{grid-template-columns:1fr} }
+.hint{font-size:12px; color:#5C6B62; margin:2px 0 0; line-height:1.5}
+.prefix{position:relative}
+.prefix span{position:absolute; left:11px; top:50%; transform:translateY(-50%); font-size:13px; color:#8A938C; pointer-events:none}
+.prefix input{padding-left:24px}
+
+.btn-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.tbtn{font:inherit; font-weight:700; font-size:14.5px; padding:11px 18px; border-radius:999px; border:1.5px solid transparent; cursor:pointer}
+.tbtn-primary{background:#1E2A44; color:#F7F5F0}
+.tbtn-primary:hover{box-shadow:0 8px 20px rgba(30,42,68,.22)}
+.tbtn-ghost{background:#fff; color:#1E2A44; border-color:#E2DED4}
+.tbtn-ghost:hover{background:#FBFAF6}
+.tbtn-link{background:none; border:0; color:#2E6B4F; text-decoration:underline; padding:11px 4px}
+
+/* ---------- results ---------- */
+.result{background:#FBFAF6; border:1px solid #E2DED4; border-radius:14px; padding:16px 18px 14px; margin-top:16px}
+.result > h3{margin:0 0 10px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#5C6B62}
+.metrics{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px}
+.metric{background:#fff; border:1px solid #E7E2D7; border-radius:12px; padding:12px 14px}
+.metric span{display:block; font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#5C6B62; margin-bottom:3px}
+.metric strong{display:block; font-size:21px; font-weight:800; color:#1E2A44; line-height:1.2; letter-spacing:-.01em}
+.metric small{display:block; font-size:12px; color:#5C6B62; margin-top:3px}
+.metric.good strong{color:#2E6B4F}
+.metric.bad strong{color:#9A3B33}
+
+.total-line{display:flex; justify-content:space-between; gap:14px; font-size:14px; padding:4px 0; border-bottom:1px solid #EFEBE2}
+.total-line:last-child{border-bottom:0}
+.total-line span:last-child{font-weight:700; color:#1E2A44; white-space:nowrap}
+.total-line.grand{font-size:17px; font-weight:800; color:#1E2A44; border-top:1.5px solid #1E2A44; border-bottom:0; margin-top:6px; padding-top:10px}
+.total-line.neg span:last-child{color:#9A3B33}
+.total-line.pos span:last-child{color:#2E6B4F}
+
+.seg{display:inline-flex; border:1px solid #DCD7CB; border-radius:999px; overflow:hidden; background:#fff}
+.seg button{font:inherit; font-size:13.5px; font-weight:700; color:#41505F; background:none; border:0; padding:9px 16px; cursor:pointer}
+.seg button[aria-pressed="true"]{background:#1E2A44; color:#F7F5F0}
+
+.note-box{font-size:13px; border-radius:11px; padding:11px 14px; margin:12px 0 0; line-height:1.55}
+.note-box.warn{background:#FBF1F0; border:1px solid #EBD6D3; color:#8A3B33}
+.note-box.ok{background:#E7EFE9; border:1px solid #CFE0D5; color:#255A41}
+.note-box.info{background:#F2F0E9; border:1px solid #E4DFD2; color:#41505F}
+
+/* schedule / fee tables inside the tool */
+.scroll{overflow-x:auto; border:1px solid #E2DED4; border-radius:12px; background:#fff; margin-top:12px}
+table.grid{width:100%; border-collapse:collapse; font-size:13px; min-width:520px}
+table.grid th{background:#F4F1EA; color:#1E2A44; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; text-align:right; padding:9px 11px; font-weight:700; white-space:nowrap}
+table.grid th:first-child, table.grid td:first-child{text-align:left}
+table.grid td{padding:8px 11px; border-bottom:1px solid #F1EDE4; text-align:right; white-space:nowrap; color:#41505F}
+table.grid td:first-child strong{color:#1E2A44}
+table.grid tbody tr:last-child td{border-bottom:0}
+table.grid tbody tr.milestone td{background:#F7F5EF; font-weight:700; color:#1E2A44}
+table.grid tfoot td{border-top:1.5px solid #E2DED4; font-weight:800; color:#1E2A44}
+
+.debt-row{display:grid; grid-template-columns:1.5fr .9fr .7fr .9fr 30px; gap:8px; align-items:end; margin:4px 0}
+@media (max-width:640px){
+  .debt-row{grid-template-columns:1fr 1fr; }
+  .debt-row .del{grid-column:2; justify-self:end}
+}
+.debt-row .field{margin:4px 0}
+.row-del{background:none; border:1px solid #E2DED4; color:#8A5A5A; border-radius:8px; width:30px; height:34px; cursor:pointer; font-size:15px; line-height:1; align-self:end}
+.row-del:hover{background:#FBF1F0}
+
+@media print{
+  .sale, header.site, footer, .no-print, .tool-head .badge, .btn-row{display:none !important}
+  .tool{box-shadow:none; border:0; padding:0}
+  body{background:#fff}
+}

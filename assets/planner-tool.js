@@ -217,12 +217,20 @@
     syncForm(state);
     paint(state);
 
-    app.addEventListener('input', function () {
-      state = readForm();
-      paint(state);
-      save(state);
-    });
+    var timer = null;
+    function schedule() {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        timer = null;
+        state = readForm();
+        paint(state);
+        save(state);
+      }, 140);
+    }
+
+    app.addEventListener('input', schedule);
     app.addEventListener('change', function () {
+      if (timer) { clearTimeout(timer); timer = null; }
       state = readForm();
       paint(state);
       save(state);
@@ -238,13 +246,14 @@
     var csvBtn = document.getElementById('printOne');
     if (csvBtn) csvBtn.addEventListener('click', function (ev) {
       ev.preventDefault();
-      var n = Number(document.getElementById('weekCount').value) || 4;
-      if (document.getElementById('weekCount')) document.getElementById('weekCount').value = Math.min(1, n);
-      state = readForm();
-      state.weeks = 1;
-      paint(state);
+      var prev = readForm();
+      document.getElementById('weekCount').value = 1;
+      paint(Object.assign({}, prev, { weeks: 1 }));
       window.print();
-      setTimeout(function () { syncForm(load()); paint(readForm()); }, 400);
+      setTimeout(function () {
+        document.getElementById('weekCount').value = prev.weeks;
+        paint(prev);
+      }, 500);
     });
 
     var resetBtn = document.getElementById('resetPlanner');
@@ -267,6 +276,6 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { buildWeeks: buildWeeks, alignStart: alignStart, isoWeekNumber: isoWeekNumber, toISO: toISO, fromISO: fromISO };
+    module.exports = { buildWeeks: buildWeeks, alignStart: alignStart, isoWeekNumber: isoWeekNumber, toISO: toISO, fromISO: fromISO, renderPage: renderPage, defaults: defaults };
   }
 })();

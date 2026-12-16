@@ -281,7 +281,14 @@
         if (!isNaN(i) && state.items[i]) {
           var k = el.dataset.k;
           state.items[i][k] = (k === 'desc') ? el.value : (el.value === '' ? 0 : Number(el.value));
-          update(function () {});
+          /* Do not rebuild the item rows here: it would destroy the input the
+             visitor is typing into. Update only that row's amount and the sheet. */
+          if (tr) {
+            var cell = tr.querySelector('.amt');
+            if (cell) cell.textContent = money((Number(state.items[i].qty) || 0) * (Number(state.items[i].rate) || 0), state.currency, LOCALE[state.lang]);
+          }
+          renderSheet(state);
+          save(state);
         }
         return;
       }
@@ -414,6 +421,6 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { computeTotals: computeTotals, addDaysISO: addDaysISO, defaultState: defaultState };
+    module.exports = { computeTotals: computeTotals, addDaysISO: addDaysISO, defaultState: defaultState, renderSheet: renderSheet, renderItems: renderItems, money: money };
   }
 })();
