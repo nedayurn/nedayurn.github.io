@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowball vs Avalanche Debt Payoff Calculator — Free, Month by Month | Cozy Digital Art Studio</title>
+<meta name="description" content="Free debt payoff calculator that compares snowball and avalanche side by side: payoff date, total interest and a month-by-month schedule for every debt. No signup, nothing uploaded.">
+<meta name="keywords" content="snowball vs avalanche, debt payoff calculator, debt snowball calculator, debt avalanche calculator, debt payoff plan, credit card payoff calculator, extra payment calculator, debt free date calculator, monthly payoff schedule, Cozy Digital Art Studio">
+<meta name="author" content="Cozy Digital Art Studio">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nedayurn.github.io/free-debt-payoff-calculator/">
+<meta name="theme-color" content="#F7F5F0">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cozy Digital Art Studio">
+<meta property="og:title" content="Snowball vs Avalanche Debt Payoff Calculator">
+<meta property="og:description" content="Put in your balances, rates and minimums: see both payoff plans, the interest each one costs and a month-by-month schedule.">
+<meta property="og:url" content="https://nedayurn.github.io/free-debt-payoff-calculator/">
+<meta property="og:image" content="https://nedayurn.github.io/assets/og-image.jpg">
+<meta property="og:image:alt" content="Free snowball vs avalanche debt payoff calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snowball vs Avalanche Debt Payoff Calculator">
+<meta name="twitter:description" content="Compare both debt payoff plans month by month: payoff date, interest paid and the full schedule. Free, no signup.">
+<meta name="twitter:image" content="https://nedayurn.github.io/assets/og-image.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2A44'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='36' font-weight='bold' fill='%23F7F5F0' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/calculator-tool.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nedayurn.github.io/free-debt-payoff-calculator/#page",
+      "url": "https://nedayurn.github.io/free-debt-payoff-calculator/",
+      "name": "Snowball vs Avalanche Debt Payoff Calculator",
+      "description": "A free calculator that simulates the debt snowball and the debt avalanche month by month, showing the payoff date, the total interest and a full amortisation schedule.",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://nedayurn.github.io/#website" },
+      "about": { "@id": "https://nedayurn.github.io/#organization" },
+      "breadcrumb": { "@id": "https://nedayurn.github.io/free-debt-payoff-calculator/#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nedayurn.github.io/free-debt-payoff-calculator/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Cozy Digital Art Studio", "item": "https://nedayurn.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://nedayurn.github.io/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "Debt payoff calculator", "item": "https://nedayurn.github.io/free-debt-payoff-calculator/" }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nedayurn.github.io/free-debt-payoff-calculator/#app",
+      "name": "Snowball vs Avalanche Debt Payoff Calculator",
+      "url": "https://nedayurn.github.io/free-debt-payoff-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any browser",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Enter the balance, APR and minimum payment of each debt plus any extra you can add; the calculator runs both the snowball and the avalanche plan and shows the payoff date, interest saved and a monthly schedule.",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Unlimited debts with balance, APR and minimum payment",
+        "Snowball and avalanche compared side by side",
+        "Payoff date and total interest for each plan",
+        "Month-by-month schedule showing which debt each dollar hits",
+        "Extra monthly payment and rollover of cleared minimums",
+        "Detects the case where minimums never clear the interest",
+        "Nothing uploaded, no account"
+      ],
+      "publisher": { "@id": "https://nedayurn.github.io/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nedayurn.github.io/free-debt-payoff-calculator/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the difference between the debt snowball and the debt avalanche?", "acceptedAnswer": { "@type": "Answer", "text": "Both make every minimum payment and put all spare money on one debt at a time. The snowball attacks the smallest balance first, so accounts close quickly; the avalanche attacks the highest interest rate first, so the total interest is lower. The minimums you free up roll onto the next debt either way." } },
+        { "@type": "Question", "name": "Which one saves more money?", "acceptedAnswer": { "@type": "Answer", "text": "The avalanche always costs the same or less in interest, because paying the most expensive money first cannot be beaten mathematically. The gap is small when your rates are close together and large when one card is several times the rate of the others." } },
+        { "@type": "Question", "name": "Does the snowball ever win?", "acceptedAnswer": { "@type": "Answer", "text": "It can finish sooner when the smallest balance is cleared almost immediately, which frees its minimum payment for the rest inside the same month. On most real sets of debts the difference is a few months. The snowball's real advantage is behavioural: closing an account early is what keeps some people in the plan." } },
+        { "@type": "Question", "name": "How is the interest calculated here?", "acceptedAnswer": { "@type": "Answer", "text": "APR divided by 12 is applied to the balance at the start of each month, then payments come off. That is the common approximation; a card that compounds daily will differ slightly. Statements always win over a calculator for an exact figure." } },
+        { "@type": "Question", "name": "What if my minimum payment is less than the interest?", "acceptedAnswer": { "@type": "Answer", "text": "The balance grows and no plan ever clears it. The calculator says so instead of pretending. That debt needs either a bigger payment or a lower rate — a balance transfer, a hardship plan or a consolidation loan — before any payoff order matters." } },
+        { "@type": "Question", "name": "Should I use my savings to pay off debt?", "acceptedAnswer": { "@type": "Answer", "text": "Usually only down to an emergency buffer of one month of essentials. Paying everything into a card and then borrowing again for a car repair puts you back at the start, at whatever rate the card charges now." } },
+        { "@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": { "@type": "Answer", "text": "Nowhere. The page is a single static file, the simulation runs in your browser and nothing is sent to a server. There is no account to create." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --cream:#F7F5F0; --paper:#FFFFFF; --ink:#1E2A44; --body:#41505F; --muted:#5C6B62;
+    --green:#2E6B4F; --green-soft:#E7EFE9; --line:#E2DED4; --radius:18px; --max:1040px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--cream); color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;}
+  a{color:var(--green); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+  .eyebrow{letter-spacing:.16em; text-transform:uppercase; font-size:12px; font-weight:700; color:var(--green)}
+  .sale{background:var(--ink); color:#E7EBF2; font-size:13.5px}
+  .sale .wrap{display:flex; gap:10px; align-items:center; justify-content:center; padding:10px 22px; flex-wrap:wrap; text-align:center}
+  .sale strong{color:#fff}
+  .sale code{background:rgba(255,255,255,.14); padding:2px 7px; border-radius:5px; font-size:12.5px; letter-spacing:.04em}
+  .sale a{color:#9FD3B6; font-weight:700; white-space:nowrap}
+  header.site{position:sticky; top:0; z-index:20; background:rgba(247,245,240,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; gap:18px; justify-content:space-between; padding:13px 0; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); letter-spacing:.02em}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:16px}
+  .nav nav{display:flex; gap:18px; flex-wrap:wrap; font-size:13.5px}
+  .nav nav a{color:var(--ink); opacity:.8}
+  .nav nav a[aria-current]{opacity:1; font-weight:700; border-bottom:2px solid var(--green)}
+  .nav nav a:hover{opacity:1; text-decoration:none}
+  .crumbs{font-size:13px; color:var(--muted); padding-top:20px}
+  .crumbs a{color:var(--muted); text-decoration:underline}
+  .hero{padding:18px 0 4px; max-width:780px}
+  h1{margin:12px 0 14px; color:var(--ink); font-size:clamp(30px,4.1vw,44px); line-height:1.14; letter-spacing:-.01em}
+  .lede{font-size:17.5px; margin:0 0 6px}
+  .trust{display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 0; padding:0; list-style:none}
+  .trust li{font-size:12.5px; font-weight:700; color:var(--ink); background:var(--paper); border:1px solid var(--line); padding:6px 11px; border-radius:999px}
+  section{padding:32px 0; scroll-margin-top:84px}
+  h2{margin:6px 0 8px; color:var(--ink); font-size:clamp(22px,2.7vw,28px); letter-spacing:-.01em}
+  h3{margin:0 0 6px; color:var(--ink); font-size:17px; line-height:1.35}
+  .sub{color:var(--muted); margin:0 0 20px; max-width:64ch; font-size:15.5px}
+  .panel{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; margin:20px 0}
+  .panel ul{margin:8px 0 0; padding-left:20px}
+  .panel li{margin:6px 0}
+  .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper)}
+  table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:620px}
+  th,td{padding:13px 16px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  thead th{background:#F1EEE6; color:var(--ink); font-size:12px; letter-spacing:.06em; text-transform:uppercase}
+  tbody tr:last-child td{border-bottom:0}
+  .steps{counter-reset:s; list-style:none; padding:0; margin:10px 0 0}
+  .steps li{counter-increment:s; position:relative; padding:0 0 0 42px; margin:14px 0}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:1px; width:28px; height:28px; border-radius:50%; background:var(--green-soft); color:var(--green); font-weight:800; display:grid; place-items:center; font-size:14px}
+  .faq details{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:15px 18px; margin:10px 0}
+  .faq summary{cursor:pointer; font-weight:700; color:var(--ink); font-size:15.5px}
+  .faq p{margin:10px 0 0; font-size:15px}
+  .more{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:8px}
+  .more a{display:block; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px 18px; color:var(--ink); font-weight:700; font-size:15px}
+  .more a span{display:block; font-weight:400; color:var(--muted); font-size:13.5px; margin-top:4px}
+  .upsell{display:grid; grid-template-columns:1.4fr .9fr; gap:22px; align-items:center; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; margin:20px 0}
+  .upsell img{width:100%; border-radius:14px; border:1px solid var(--line); display:block}
+  .upsell .price{font-weight:800; color:var(--ink); font-size:18px}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:12px 20px; border-radius:999px; font-weight:700; font-size:15px; border:1.5px solid transparent}
+  .btn-primary{background:var(--ink); color:var(--cream)}
+  .btn-ghost{background:var(--paper); color:var(--ink); border-color:var(--line)}
+  .btn:hover{text-decoration:none}
+  .note{font-size:13.5px; color:var(--muted)}
+  .badge{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green); background:var(--green-soft); padding:5px 10px; border-radius:999px}
+  footer{border-top:1px solid var(--line); padding:32px 0 46px; font-size:13.5px; color:var(--muted); margin-top:20px}
+  footer .row{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
+  footer a{color:var(--muted); text-decoration:underline}
+  @media (max-width:820px){
+    .nav nav{display:none}
+    .upsell{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="sale">
+  <div class="wrap">
+    <span><strong>35% OFF the whole Etsy shop</strong> — code <code>LAUNCHSALE35</code> at checkout, until Dec 26, 2026</span>
+    <a href="https://www.etsy.com/shop/CozyDigitalArtStudio" rel="noopener">Shop the sale &rarr;</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/"><span class="mark">C</span> Cozy Digital Art Studio</a>
+    <nav aria-label="Pages">
+      <a href="/">Home</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/free-etsy-profit-calculator/">Etsy profit</a>
+      <a href="/free-debt-payoff-calculator/" aria-current="page">Debt payoff</a>
+      <a href="/free-freelance-rate-calculator/">Freelance rate</a>
+      <a href="/#shops">Shops</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / Debt payoff calculator</div>
+
+    <div class="hero">
+      <div class="eyebrow">Free tool · no account</div>
+      <h1>Snowball vs avalanche — what each payoff plan actually costs you</h1>
+      <p class="lede">List your debts once. The calculator runs both plans month by month with your real rates, shows the payoff date and total interest for each, and prints the schedule so you can see which debt each payment hits.</p>
+      <ul class="trust">
+        <li>$0 forever</li>
+        <li>Both plans, side by side</li>
+        <li>Nothing uploaded</li>
+        <li>Month-by-month schedule</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tool" id="debt-tool">
+      <div class="tool-head">
+        <p><strong>Payoff simulator</strong> — interest is applied monthly, then payments come off in plan order.</p>
+        <span class="badge">Runs in your browser</span>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend>Your debts</legend>
+        <div id="debtRows"></div>
+        <div class="btn-row" style="margin-top:8px">
+          <button type="button" class="tbtn tbtn-ghost" id="addDebt" style="padding:9px 15px;font-size:13.5px">+ Add another debt</button>
+        </div>
+        <p class="hint">Use the number on your statement: current balance, APR, and the minimum payment. A 0% card belongs here too — put 0 in the rate.</p>
+      </fieldset>
+
+      <div class="tool-grid" style="margin-top:16px">
+        <fieldset class="fieldset">
+          <legend>Extra money each month</legend>
+          <div class="field">
+            <label for="extraPayment">Extra payment (USD)</label>
+            <div class="prefix"><span>$</span><input type="number" id="extraPayment" min="0" step="10" placeholder="200" inputmode="decimal"></div>
+            <p class="hint">Anything above the minimums. Freed-up minimums roll onto the next debt automatically.</p>
+          </div>
+          <div class="field">
+            <label for="startMonth">First payment month</label>
+            <input type="month" id="startMonth">
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Order to attack</legend>
+          <div class="field">
+            <div class="seg" id="strategySeg" role="group" aria-label="Payoff strategy">
+              <button type="button" data-plan="avalanche" aria-pressed="true">Avalanche (highest rate first)</button>
+              <button type="button" data-plan="snowball" aria-pressed="false">Snowball (smallest balance first)</button>
+            </div>
+            <p class="hint">The comparison below always runs both, whichever you pick here.</p>
+          </div>
+          <div class="btn-row" style="margin-top:6px">
+            <button type="button" class="tbtn tbtn-ghost" id="resetTool" style="padding:9px 15px;font-size:13.5px">Clear all debts</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="result">
+        <h3>Your plan</h3>
+        <div class="metrics" id="metrics"></div>
+        <div id="verdict" class="note-box" style="margin-top:12px"></div>
+      </div>
+
+      <div class="result">
+        <h3>Snowball vs avalanche</h3>
+        <div id="compare"></div>
+      </div>
+
+      <div class="result">
+        <h3>Month-by-month schedule</h3>
+        <div id="schedule" class="scroll"></div>
+        <div class="btn-row" style="margin-top:10px">
+          <button type="button" class="tbtn tbtn-ghost" id="showMore" style="display:none;padding:9px 15px;font-size:13.5px">Show all months</button>
+        </div>
+        <p class="hint" id="scheduleNote" style="margin-top:8px"></p>
+      </div>
+
+      <p class="hint" style="margin-top:14px">A planning estimate, not a statement. Cards that compound daily will differ by a few dollars; your lender's payoff quote is the number that counts.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="plans">
+      <div class="eyebrow">The two plans</div>
+      <h2>Same money, different order</h2>
+      <p class="sub">Both plans pay every minimum every month. The only difference is where the spare money goes — and that single choice is worth hundreds or thousands depending on your rates.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>&nbsp;</th><th>Snowball</th><th>Avalanche</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Where the extra goes</strong></td><td>Smallest balance first, whatever the rate</td><td>Highest interest rate first, whatever the balance</td></tr>
+            <tr><td><strong>What it is good at</strong></td><td>Closing accounts fast, which is what keeps some people going</td><td>Paying the least interest — mathematically unbeatable</td></tr>
+            <tr><td><strong>What it costs</strong></td><td>Usually more interest, sometimes a few months longer</td><td>Nothing, but the wins can be far apart if the top-rate debt is large</td></tr>
+            <tr><td><strong>Best for</strong></td><td>Many small debts and a motivation problem</td><td>One expensive card next to cheaper debt</td></tr>
+            <tr><td><strong>Freed-up minimums</strong></td><td>Roll onto the next smallest</td><td>Roll onto the next highest rate</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="eyebrow">Before the order matters</div>
+      <h2>Four things to fix before you optimise anything</h2>
+      <ol class="steps">
+        <li><strong>Make sure every minimum is covered.</strong> A missed minimum costs a late fee and often a penalty rate that undoes a year of planning. If the minimums do not fit, call the lender before you call a calculator.</li>
+        <li><strong>Keep a small buffer.</strong> One month of essentials in cash. Without it, the first car repair goes back on a card and the plan restarts at a worse rate.</li>
+        <li><strong>Check the rates, not just the balances.</strong> A 29.9% card and a 4% student loan are not the same debt. If one rate is far above the rest, that debt is the whole plan.</li>
+        <li><strong>Then add the extra.</strong> The size of the extra payment moves the payoff date more than the choice between snowball and avalanche does. Try 100, 200 and 400 in the box above and watch the interest column.</li>
+      </ol>
+    </section>
+
+    <section id="example">
+      <div class="panel">
+        <h3 style="margin:0 0 6px">A worked example</h3>
+        <p style="margin:0 0 8px">Two debts: a $5,000 card at 24% with a $150 minimum, and a $1,200 car loan at 6% with a $60 minimum. You can add $200 a month.</p>
+        <p style="margin:0">The snowball clears the car loan first and feels like progress in month five. The avalanche puts everything on the card first and finishes with less interest overall — on this pair the difference is a few hundred dollars and a couple of months. If the card were $800 and the loan $6,000, the snowball would also finish sooner, because the small balance disappears almost immediately. Put your own numbers in and the comparison table answers it for your case rather than a made-up one.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="eyebrow">Questions</div>
+      <h2>Debt payoff questions</h2>
+      <details open>
+        <summary>What is the difference between snowball and avalanche?</summary>
+        <p>Both pay every minimum and throw the rest at one debt. The snowball picks the smallest balance, the avalanche picks the highest rate. The avalanche never costs more in interest; the snowball can be easier to stick to.</p>
+      </details>
+      <details>
+        <summary>Which one saves more money?</summary>
+        <p>The avalanche, always a little and sometimes a lot. The gap grows with the spread between your rates: two cards at 19% and 21% differ by cents, a 29% card next to a 4% loan differs by thousands.</p>
+      </details>
+      <details>
+        <summary>Does the snowball ever win?</summary>
+        <p>Sometimes it finishes sooner, when the smallest balance is cleared inside the first month or two and its minimum immediately joins the attack. On most real sets of debts the avalanche is equal or ahead on both counts.</p>
+      </details>
+      <details>
+        <summary>How is interest calculated?</summary>
+        <p>APR ÷ 12 on the balance at the start of each month, then payments. That is the standard approximation — a card compounding daily will be slightly different, and the lender's payoff quote is the exact figure.</p>
+      </details>
+      <details>
+        <summary>My minimum is less than the interest. What now?</summary>
+        <p>The calculator tells you instead of showing a fantasy date. That account needs a bigger payment or a lower rate — a balance transfer, a hardship arrangement or a consolidation loan — before payoff order matters at all.</p>
+      </details>
+      <details>
+        <summary>Is the schedule the same as my bank's?</summary>
+        <p>Close, not identical. Statement cycles, daily compounding, fees and any promotional rates change the details. Use the schedule for the shape of the plan, and the statement for the exact number.</p>
+      </details>
+    </section>
+
+    <section id="next">
+      <div class="eyebrow">After the plan</div>
+      <h2>A plan needs a place to be tracked</h2>
+      <p class="sub">A payoff order works for about three weeks in a notes app. These are the Notion systems that keep the balances, the subscriptions and the set-aside visible every month — the finished version of what this page calculates.</p>
+
+      <div class="panel">
+        <span class="badge" style="margin-bottom:8px">Notion template</span>
+        <h3>2027 Debt Payoff &amp; Subscription Tracker Notion OS</h3>
+        <p>Every debt with balance, rate, minimum and payoff order, an extra-payment log, a subscription audit that finds the quiet $12s, and a monthly net-worth page — so the plan above is a dashboard instead of a memory.</p>
+        <p class="price" style="font-weight:800;color:#1E2A44;font-size:18px;margin:10px 0 4px">$11.99 <span style="font-weight:400;color:#5C6B62;font-size:14px">· instant download, 35% off on Etsy with LAUNCHSALE35</span></p>
+        <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <a class="btn btn-primary" href="https://cozydigitalartstudio.gumroad.com/l/2027-debt-payoff-subscription-tracker-notion-os" rel="noopener">Get it on Gumroad</a>
+          <a class="btn btn-ghost" href="https://www.etsy.com/listing/4639870698/debt-payoff-subscription-tracker-notion" rel="noopener">Etsy listing</a>
+        </div>
+      </div>
+
+      <div class="more">
+        <a href="https://cozydigitalartstudio.gumroad.com/l/2027-personal-finance-notion-os" rel="noopener">2027 Personal Finance Notion OS <span>Budget, net worth, savings and debt in one place · $11.99</span></a>
+        <a href="/free-freelance-rate-calculator/">Freelance rate calculator <span>What your hour has to earn to cover tax and time off</span></a>
+        <a href="/free-etsy-profit-calculator/">Etsy profit calculator <span>The real profit on a handmade sale after fees</span></a>
+        <a href="/tools/">All free tools <span>Everything that works without an account</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <strong style="color:#1E2A44">Cozy Digital Art Studio</strong><br>
+      Calm, ready-to-use digital downloads for 2027 — planners, Notion systems, clipart and audio.
+    </div>
+    <div>
+      <a href="/">Home</a> · <a href="/tools/">Free tools</a> · <a href="/free-etsy-profit-calculator/">Etsy profit</a> · <a href="/free-freelance-rate-calculator/">Freelance rate</a><br>
+      <a href="https://www.etsy.com/shop/CozyDigitalArtStudio" rel="noopener">Etsy</a> ·
+      <a href="https://cozydigitalartstudio.gumroad.com" rel="noopener">Gumroad</a> ·
+      <a href="https://ko-fi.com/cozydigitalartstudio/shop" rel="noopener">Ko-fi</a> ·
+      <a href="https://payhip.com/cozydigitalartstudio" rel="noopener">Payhip</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/debt-payoff-tool.js"></script>
+</body>
+</html>

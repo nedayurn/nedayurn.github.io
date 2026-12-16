@@ -18,24 +18,29 @@ Shops: [Etsy](https://www.etsy.com/shop/CozyDigitalArtStudio) · [Gumroad](https
 | `/free-invoice-generator/` | \"free invoice generator no signup\", \"invoice generator pdf\", \"invoice vs receipt\" — free client-side tool, upsell to the $11.99 bookkeeping Notion OS |
 | `/free-invoice-generator/freelancer-invoice-template/` | \"freelancer invoice template\", \"freelance invoice payment terms\", \"late fee invoice\" — same tool, freelancer wording, sample line items and invoice email |
 | `/free-printable-planner-generator/` | \"free printable weekly planner 2027\", \"planner generator\" — free page generator, upsell to the $9.99 hyperlinked planner |
+| `/free-etsy-profit-calculator/` | \"etsy profit calculator\", \"etsy fee calculator\", \"handmade pricing\" — real fees, margin, break-even and target-margin price, upsell to the $11.99 bookkeeping and small business Notion OS |
+| `/free-debt-payoff-calculator/` | \"snowball vs avalanche\", \"debt payoff calculator\" — both plans simulated month by month with a full schedule, upsell to the $11.99 debt tracker Notion OS |
+| `/free-freelance-rate-calculator/` | \"freelance rate calculator\", \"how much to charge freelance\" — target take-home to hourly, day and project rate with the monthly tax buffer, upsell to the $11.99 freelancer and bookkeeping Notion OS |
 | `/free-goodnotes-planner-2027/` | \"free 2027 GoodNotes planner\" — free sample vs the $9.99 hyperlinked planner |
 | `/free-notion-templates-2027/` | \"free 2027 Notion templates\" — public previews of twelve Notion OS systems, then the paid duplicate link |
 | `/free-watercolor-clipart/` | \"cozy watercolor clipart\" — free sticker PNGs, then $3.99 packs and the 24-design bundle |
 
 Each page is self-contained (no build step, no external dependencies) with its own title, meta
-description, Open Graph/Twitter card, canonical and JSON-LD. `sitemap.xml` lists all eight URLs;
+description, Open Graph/Twitter card, canonical and JSON-LD. `sitemap.xml` lists all eleven URLs;
 `robots.txt` points at the sitemap.
 
-## The two free tools
+## The free tools
 
-Both are plain HTML + one JS file in `assets/`, with no server, no analytics and no third-party
-script. Nothing the visitor types leaves the page: the invoice draft and the planner settings are
-kept in `localStorage` on the visitor's own device.
+All are plain HTML plus one JS file in `assets/`, with no server, no analytics and no third-party
+script. Nothing the visitor types leaves the page.
 
 | File | Used by |
 |---|---|
 | `assets/invoice-tool.js` · `assets/invoice-tool.css` | `/free-invoice-generator/` and `/free-invoice-generator/freelancer-invoice-template/` |
 | `assets/planner-tool.js` · `assets/planner-tool.css` | `/free-printable-planner-generator/` |
+| `assets/etsy-profit-tool.js` · `assets/calculator-tool.css` | `/free-etsy-profit-calculator/` |
+| `assets/debt-payoff-tool.js` · `assets/calculator-tool.css` | `/free-debt-payoff-calculator/` |
+| `assets/freelance-rate-tool.js` · `assets/calculator-tool.css` | `/free-freelance-rate-calculator/` |
 
 - **Invoice tool** — line items, per-line amounts, tax %, discount %, shipping/fee, 11 currencies
   (yen and won print without decimals), EN/ES/KO invoice labels, tax-number label picker, payment
@@ -45,10 +50,24 @@ kept in `localStorage` on the visitor's own device.
 - **Planner tool** — any start date, 1–53 weeks, Monday or Sunday start, A4 or Letter (the `@page`
   rule is injected to match), 3–16 writing lines per day, up to five habits, optional priorities
   and notes boxes. `buildWeeks` / `isoWeekNumber` are exported for testing.
+- **Etsy profit tool** — `computePricing`, `priceForMargin`, `priceLadder`, `breakEvenPrice` are
+  exported as `window.CozyEtsyPricing`. Fees default to the 2026 US rates ($0.20 listing, 6.5%
+  transaction, 3% + $0.25 payment, Offsite Ads 15%/12% capped at $100) and every rate is editable.
+- **Debt payoff tool** — `simulate`, `compare`, `extraForMonths` exported as `window.CozyDebtPayoff`.
+  Interest is APR ÷ 12 on the month-opening balance, freed minimums roll onto the next debt, and a
+  plan whose minimums never cover the interest is reported as failed instead of given a fake date.
+- **Freelance rate tool** — `computeRate`, `scenarios`, `netFromRate` exported as
+  `window.CozyFreelanceRate`. Gross = costs + take-home ÷ (1 − tax), divided by billable hours
+  (weeks after days off × hours a week × (1 − admin share)).
 
 Expected behaviour when changing them: a date must never shift a day, totals must equal
-subtotal − discount + shipping + tax to the cent, and printing must produce one week per page with
-no browser header or the on-screen form visible.
+subtotal − discount + shipping + tax to the cent, printing must produce one week per page with
+no browser header or the on-screen form visible, a Etsy fee total must match
+listing + transaction + payment + Offsite Ads to the cent, a debt schedule's payments must sum to
+its total paid, and a freelance rate must gross up to costs + take-home ÷ (1 − tax). The three
+calculators are covered by `work/calc-tests/test_calculators.py` (run it with
+`python3 work/calc-tests/test_calculators.py`; it evaluates the shipped JS with dukpy and compares
+it against independent Python reference implementations).
 
 ## Notes
 
