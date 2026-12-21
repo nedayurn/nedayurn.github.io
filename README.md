@@ -21,12 +21,14 @@ Shops: [Etsy](https://www.etsy.com/shop/CozyDigitalArtStudio) · [Gumroad](https
 | `/free-etsy-profit-calculator/` | \"etsy profit calculator\", \"etsy fee calculator\", \"handmade pricing\" — real fees, margin, break-even and target-margin price, upsell to the $11.99 bookkeeping and small business Notion OS |
 | `/free-debt-payoff-calculator/` | \"snowball vs avalanche\", \"debt payoff calculator\" — both plans simulated month by month with a full schedule, upsell to the $11.99 debt tracker Notion OS |
 | `/free-freelance-rate-calculator/` | \"freelance rate calculator\", \"how much to charge freelance\" — target take-home to hourly, day and project rate with the monthly tax buffer, upsell to the $11.99 freelancer and bookkeeping Notion OS |
+| `/free-clipart-dpi-calculator/` | \"clipart dpi calculator\", \"sticker print size\", \"is 2400x2400 px enough for 300 dpi\" — pixel size to actual DPI, max print size, A4/Letter/sticker-sheet fit and copies per sheet, upsell to the watercolor clipart packs and the $12.99 24-design bundle |
+| `/free-goal-habit-scoreboard/` | \"2027 goal and habit scoreboard\", \"habit tracker printable 2027\" — four quarterly goals + five habits with 12 monthly dots, print-to-PDF or SVG download in A4/Letter landscape or portrait, upsell to the $8.99 Goal & Vision Planner and the $11.99 Second Brain Notion OS |
 | `/free-goodnotes-planner-2027/` | \"free 2027 GoodNotes planner\" — free sample vs the $9.99 hyperlinked planner |
 | `/free-notion-templates-2027/` | \"free 2027 Notion templates\" — public previews of twelve Notion OS systems, then the paid duplicate link |
 | `/free-watercolor-clipart/` | \"cozy watercolor clipart\" — free sticker PNGs, then $3.99 packs and the 24-design bundle |
 
 Each page is self-contained (no build step, no external dependencies) with its own title, meta
-description, Open Graph/Twitter card, canonical and JSON-LD. `sitemap.xml` lists all eleven URLs;
+description, Open Graph/Twitter card, canonical and JSON-LD. `sitemap.xml` lists all thirteen URLs;
 `robots.txt` points at the sitemap.
 
 ## The free tools
@@ -41,6 +43,8 @@ script. Nothing the visitor types leaves the page.
 | `assets/etsy-profit-tool.js` · `assets/calculator-tool.css` | `/free-etsy-profit-calculator/` |
 | `assets/debt-payoff-tool.js` · `assets/calculator-tool.css` | `/free-debt-payoff-calculator/` |
 | `assets/freelance-rate-tool.js` · `assets/calculator-tool.css` | `/free-freelance-rate-calculator/` |
+| `assets/clipart-dpi-tool.js` · `assets/calculator-tool.css` | `/free-clipart-dpi-calculator/` |
+| `assets/scoreboard-tool.js` · `assets/scoreboard-tool.css` | `/free-goal-habit-scoreboard/` |
 
 - **Invoice tool** — line items, per-line amounts, tax %, discount %, shipping/fee, 11 currencies
   (yen and won print without decimals), EN/ES/KO invoice labels, tax-number label picker, payment
@@ -59,15 +63,27 @@ script. Nothing the visitor types leaves the page.
 - **Freelance rate tool** — `computeRate`, `scenarios`, `netFromRate` exported as
   `window.CozyFreelanceRate`. Gross = costs + take-home ÷ (1 − tax), divided by billable hours
   (weeks after days off × hours a week × (1 − admin share)).
+- **Clipart DPI tool** — `analyze`, `fitOnPaper`, `paperFitAll`, `simplifyRatio` exported as
+  `window.CozyClipartDpi`. Actual DPI = pixels ÷ inches on the tightest side; max print size =
+  pixels ÷ target DPI; a paper fits when the full-resolution print (or the requested box) fits
+  inside the sheet with a 90° turn allowed; copies per sheet = the larger of the two floor-grids.
+- **Scoreboard tool** — `buildScoreboard`, `wrapText`, `normalize`, `pageDims` exported as
+  `window.CozyScoreboard`. Builds one SVG whose user units are millimetres (viewBox `0 0 297 210`
+  for A4 landscape, `279.4 215.9` for US Letter landscape, swapped for portrait) with four goal
+  cards, a 5 × 12 habit dot grid, a total box and a notes box. The same SVG is the live preview,
+  the print sheet (via an injected `@page` rule at 0 margin) and the downloaded `.svg` file.
 
 Expected behaviour when changing them: a date must never shift a day, totals must equal
 subtotal − discount + shipping + tax to the cent, printing must produce one week per page with
 no browser header or the on-screen form visible, a Etsy fee total must match
 listing + transaction + payment + Offsite Ads to the cent, a debt schedule's payments must sum to
-its total paid, and a freelance rate must gross up to costs + take-home ÷ (1 − tax). The three
-calculators are covered by `work/calc-tests/test_calculators.py` (run it with
-`python3 work/calc-tests/test_calculators.py`; it evaluates the shipped JS with dukpy and compares
-it against independent Python reference implementations).
+its total paid, a freelance rate must gross up to costs + take-home ÷ (1 − tax), a clipart's
+actual DPI must equal min(width ÷ printW, height ÷ printH), and a scoreboard SVG must be valid
+XML with one goal card per quarter, 60 habit dots for 5 habits × 12 months and no text running
+past its card. The three calculators are covered by `work/calc-tests/test_calculators.py` and the
+two new tools by `work/calc-tests/test_new_tools.py` (run each with `python3 work/calc-tests/…`;
+they evaluate the shipped JS with dukpy and compare it against independent Python reference
+implementations).
 
 ## Notes
 
