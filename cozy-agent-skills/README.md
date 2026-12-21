@@ -1,6 +1,6 @@
 # Cozy Agent Skills — Free Starter
 
-**3 free `SKILL.md` skills for digital product sellers** · by [Cozy Digital Art Studio](https://cozydigitalartstudio.gumroad.com)
+**3 free `SKILL.md` skills for digital product sellers** · by [Cozy Digital Art Studio](https://cozydigitalartstudio.gumroad.com/l/cozy-agent-skills-pro-pack)
 
 Drop-in skills for AI agents that read the open **Agent Skills** format — a folder
 with a `SKILL.md` and YAML frontmatter. Works with **Claude Code**, **Cursor**,
@@ -100,7 +100,7 @@ The full **Cozy Digital Studio — AI Agent Skills Pro Pack** adds 9 more skills
 - `digital-product-qa-auditor` — pre-launch folder audit
 
 **Pro Pack — $12.99** (12 skills · 14 templates · 7 scripts · single-seat commercial license · free v1.x updates)
-→ **[Get the Pro Pack](https://cozydigitalartstudio.gumroad.com?utm_source=github_pages&utm_medium=readme&utm_campaign=cozy-agent-skills)**
+→ **[Get the Pro Pack](https://cozydigitalartstudio.gumroad.com/l/cozy-agent-skills-pro-pack?utm_source=github_pages&utm_medium=readme&utm_campaign=cozy-agent-skills)**
 
 ## License
 
