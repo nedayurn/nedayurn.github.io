@@ -89,5 +89,5 @@ implementations).
 
 Images live in `assets/`, shared by all pages. Every outbound shop link points at a live
 Gumroad product page, an Etsy listing in the Cozy Digital Art Studio shop, or a public Notion page.
-The Etsy shop banner advertises 35% off with `LAUNCHSALE35` until 2026-12-26 — update or remove
+The Etsy shop banner advertises the current NEW YEAR 2027 sale: 45% off on Etsy through 2027-01-10, applied automatically at checkout
 that banner (and the matching notes on the landing pages) when the code expires.
